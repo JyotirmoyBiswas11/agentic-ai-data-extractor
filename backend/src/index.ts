@@ -93,11 +93,18 @@ app.use(helmet());
 
 // CORS — whitelist the frontend origins (both local development and production hosting)
 const projectId = process.env['FIREBASE_PROJECT_ID'] ?? 'my-projects-2562a';
+const envOrigins = (process.env['FRONTEND_ORIGIN'] ?? '')
+  .split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 const allowedOrigins = new Set(
   [
     'http://localhost:5173',
     'http://localhost:3000',
-    process.env['FRONTEND_ORIGIN'],
+    ...envOrigins,
+    'https://datalens-jb.web.app',
+    'https://datalens-jb.firebaseapp.com',
     `https://${projectId}.web.app`,
     `https://${projectId}.firebaseapp.com`,
   ].filter(Boolean),

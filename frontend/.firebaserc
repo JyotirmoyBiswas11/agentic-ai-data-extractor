@@ -2,5 +2,15 @@
   "projects": {
     "default": "my-projects-2562a",
     "main": "my-projects-2562a"
-  }
+  },
+  "targets": {
+    "my-projects-2562a": {
+      "hosting": {
+        "datalens-jb": [
+          "datalens-jb"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }
